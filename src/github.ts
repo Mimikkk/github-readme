@@ -246,6 +246,7 @@ export async function fetchGitHub(
 ): Promise<{ stats: GitHubStats; cache: ContributionCache }> {
   const gql = client(token);
   const currentYear = new Date().getUTCFullYear();
+  // Listing organizations needs the read:org scope, so it is only asked for when it is used.
   // The current year rides along with the profile query, and the repo lists do not depend on it.
   const [{ viewer }, owned, pullRequests] = await Promise.all([
     gql<{
@@ -254,13 +255,13 @@ export async function fetchGitHub(
         login: string;
         name: string | null;
         avatarUrl: string;
-        organizations: { nodes: { login: string }[] };
+        organizations?: { nodes: { login: string }[] };
         years: { contributionYears: number[] };
         current: YearCollection;
       };
     }>(
       `query($from: DateTime!, $to: DateTime!) { viewer { id login name avatarUrl(size: 256)
-        organizations(first: 100) { nodes { login } }
+        ${config.owners === "auto" ? "organizations(first: 100) { nodes { login } }" : ""}
         years: contributionsCollection { contributionYears }
         current: contributionsCollection(from: $from, to: $to) { ${YEAR_FIELDS} } } }`,
       yearRange(currentYear),
@@ -270,7 +271,7 @@ export async function fetchGitHub(
   ]);
 
   const owners = new Set(
-    (config.owners === "auto" ? [viewer.login, ...viewer.organizations.nodes.map((o) => o.login)] : config.owners).map(
+    (config.owners === "auto" ? [viewer.login, ...(viewer.organizations?.nodes ?? []).map((o) => o.login)] : config.owners).map(
       (o) => o.toLowerCase(),
     ),
   );
