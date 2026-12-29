@@ -1,14 +1,15 @@
-// Reads local Claude Code transcripts and merges daily totals into data/ai.json.
+// Reads local Claude Code transcripts, worker results and script logs, and merges daily totals into data/ai.json.
 // Only dates, model names and counts are written: no prompts, paths or project names.
-import { createReadStream, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
 import { type AiData, dayId, type ModelDay, sortDays } from "./ai.ts";
 
-const root = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude"), "projects");
-const target = join(import.meta.dirname, "..", "data", "ai.json");
+const claudeDir = process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude");
+const root = join(claudeDir, "projects");
+const target = process.env.AI_DATA ?? join(import.meta.dirname, "..", "data", "ai.json");
 const localDay = (iso: string) => new Date(iso).toLocaleDateString("sv-SE");
 
 interface Request { date: string; model: string; tokens: number; output: number }
@@ -43,6 +44,32 @@ for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
   }
 }
 
+// Scripts that call a model API directly append {"timestamp", "id", "model", "usage"} lines to this log.
+const scriptLog = join(claudeDir, "usage-log.jsonl");
+if (existsSync(scriptLog)) {
+  for (const line of readFileSync(scriptLog, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      console.warn("Skipped a broken line in usage-log.jsonl");
+      continue;
+    }
+    const { timestamp, id, model, usage } = entry;
+    if (!timestamp || !id || !model || !usage) {
+      console.warn("Skipped a line without timestamp, id, model or usage in usage-log.jsonl");
+      continue;
+    }
+    // OpenAI-style prompt_tokens already include the cached part; Anthropic-style input_tokens do not.
+    const output = usage.output_tokens ?? usage.completion_tokens ?? 0;
+    const input =
+      usage.prompt_tokens ??
+      (usage.input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0);
+    requests.set(`log|${id}`, { date: localDay(timestamp), model, tokens: input + output, output });
+  }
+}
+
 const days = new Map<string, ModelDay>();
 for (const { date, model, tokens, output } of requests.values()) {
   const id = dayId({ date, model, tokens, output, requests: 1 });
@@ -52,6 +79,39 @@ for (const { date, model, tokens, output } of requests.values()) {
   day.requests++;
   days.set(id, day);
 }
+
+// Results of `claude -p --output-format json`, for workers that ran without saving a transcript.
+const sourcesFile = join(import.meta.dirname, "..", "sources.local.json");
+const resultDirs: string[] =
+  process.env.RESULT_DIRS?.split(";") ?? (existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, "utf8")).results : []);
+interface ModelUsage { canonicalModel?: string; inputTokens: number; outputTokens: number; cacheReadInputTokens: number; cacheCreationInputTokens: number }
+const seenResults = new Set<string>();
+for (const dir of resultDirs.filter((d) => existsSync(d))) {
+  for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".json")) continue;
+    let result;
+    try {
+      result = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    } catch {
+      continue; // still being written, or not JSON
+    }
+    if (Array.isArray(result)) result = result.at(-1);
+    // Sessions with a transcript are already counted above.
+    if (!result?.modelUsage || !result.session_id || sessionStart.has(result.session_id) || seenResults.has(result.session_id)) continue;
+    seenResults.add(result.session_id);
+    const date = localDay(statSync(join(dir, file)).mtime.toISOString());
+    for (const [name, u] of Object.entries<ModelUsage>(result.modelUsage)) {
+      const model = u.canonicalModel ?? name.replace(/\[.*\]$/, "");
+      const id = dayId({ date, model, tokens: 0, output: 0, requests: 0 });
+      const day = days.get(id) ?? { date, model, tokens: 0, output: 0, requests: 0 };
+      day.tokens += u.inputTokens + u.outputTokens + u.cacheReadInputTokens + u.cacheCreationInputTokens;
+      day.output += u.outputTokens;
+      day.requests++; // the result does not say how many requests each model got
+      days.set(id, day);
+    }
+  }
+}
+
 const sessions: Record<string, number> = {};
 for (const date of sessionStart.values()) sessions[date] = (sessions[date] ?? 0) + 1;
 

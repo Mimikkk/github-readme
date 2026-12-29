@@ -17,6 +17,13 @@ npm run import -- *.csv    # DeepSeek and Cursor: merges usage exports into data
 `sync.ps1` collects and pushes; a Windows scheduled task runs it every day. Claude Code deletes old transcripts, so days
 already in the file are kept.
 
+`npm run collect` also reads two more sources:
+
+- **Worker results:** folders with `claude -p --output-format json` output, listed in `sources.local.json` (not committed) as
+  `{ "results": ["C:/path/to/results"] }`. Sessions that also have a transcript are counted once.
+- **Scripts that call an API directly:** one JSON line per response in `~/.claude/usage-log.jsonl`, with the `usage` object
+  copied from the response: `{ "timestamp": "2026-12-29T22:00:00Z", "id": "response id", "model": "deepseek-flash", "usage": {} }`.
+
 Neither DeepSeek nor Cursor has a usage API for personal accounts, so their exports are downloaded by hand:
 
 - **DeepSeek:** platform.deepseek.com/usage → Export, then import the `amount-….csv` from the ZIP.
