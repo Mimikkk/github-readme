@@ -1,4 +1,5 @@
 {
+  "login": "Mimikkk",
   "name": "Mimikkk",
   "greeting": "hi, i’m",
   "bio": [
@@ -6,19 +7,8 @@
     "**oxidizing** the world, one crate at a time.",
     "orchestrating **ai agents** to build everything from game plugins and web apps to hardware drivers."
   ],
-  "owners": [
-    "Mimikkk"
-  ],
-  "includePrivate": false,
-  "excludeRepos": [
-    "Mimikkk/github-readme"
-  ],
-  "excludeLanguages": [
-    "Jupyter Notebook",
-    "HTML",
-    "CSS",
-    "Java"
-  ],
+  "excludeRepos": ["github-readme"],
+  "excludeLanguages": ["Jupyter Notebook", "HTML", "CSS", "Java"],
   "languages": 7,
   "models": 5
 }

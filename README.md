@@ -1,41 +1,55 @@
 # github-readme
 
-The stats card on [my profile](https://github.com/Mimikkk), in a light and a dark version. GitHub Actions redraws it
-every day and publishes the images to the `generated` branch.
+The stats card on [my profile](https://github.com/Mimikkk), in a light and a dark version, written in Rust. It shows the
+languages of my public repositories and how many tokens my AI agents use.
 
-Based on [igorovh/github-readme](https://github.com/igorovh/github-readme). The main change: AI usage comes from local
-Claude Code transcripts and usage exports instead of tokenmaxxing.sh.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mimikkk/github-readme/generated/profile-dark.svg">
+  <img alt="The card" src="https://raw.githubusercontent.com/Mimikkk/github-readme/generated/profile.svg" width="100%">
+</picture>
 
-## AI usage
+## How it works
 
-```sh
-npm run collect            # Claude Code and dsh: merges local sessions into data/ai.json
-npm run import -- *.csv    # DeepSeek and Cursor: merges usage exports into data/ai.json
+1. Every computer runs `github-readme sync` once a day. It reads the local agent logs, merges them into its own
+   `data/<machine>.json` and pushes that file.
+2. GitHub Actions adds the files up, draws the card and publishes it to the `generated` branch. This also happens every
+   night, and needs no secrets.
+
+The data files hold only dates, model names and counts: no prompts, paths or project names. Agents delete old logs, so a
+day that is already saved never shrinks.
+
+| Source | Read from |
+| --- | --- |
+| Claude Code | `~/.claude/projects` |
+| dsh (DeepSeek) | `~/.dsh/sessions` |
+| `claude -p --output-format json` results | folders listed in `local.json` |
+| Scripts that call a model API | `~/.claude/usage-log.jsonl` |
+| DeepSeek and Cursor exports | `github-readme import FILE...` |
+
+Tokens include cache reads and writes. Agents started by an orchestrator such as Orca keep their own logs, so they count.
+
+A script takes part by appending one line per response, with `usage` copied from the response:
+
+```json
+{"timestamp": "2026-12-29T22:00:00Z", "id": "response id", "model": "deepseek-flash", "usage": {"input_tokens": 5, "output_tokens": 3}}
 ```
 
-`data/ai.json` holds only dates, model names and counts (tokens, requests, sessions). Pushing it redraws the card.
-`sync.ps1` collects and pushes; a Windows scheduled task runs it every day. Claude Code deletes old transcripts, so days
-already in the file are kept.
+## Add a computer
 
-`npm run collect` also reads two more sources (agents started by Orca need nothing extra: Claude Code and dsh keep their own logs):
+On Windows, with [Rust](https://rustup.rs) and git installed:
 
-- **Worker results:** folders with `claude -p --output-format json` output, listed in `sources.local.json` (not committed) as
-  `{ "results": ["C:/path/to/results"] }`. Sessions that also have a transcript are counted once.
-- **Scripts that call an API directly:** one JSON line per response in `~/.claude/usage-log.jsonl`, with the `usage` object
-  copied from the response: `{ "timestamp": "2026-12-29T22:00:00Z", "id": "response id", "model": "deepseek-flash", "usage": {} }`.
+```powershell
+git clone https://github.com/Mimikkk/github-readme
+cd github-readme
+./install.ps1 -Machine laptop
+```
 
-Neither DeepSeek nor Cursor has a usage API for personal accounts, so their exports are downloaded by hand:
+This builds the program, sets up the daily task and runs it once. Elsewhere, create `local.json` with
+`{ "machine": "laptop" }`, run `cargo run --release -- sync`, and add it to cron.
 
-- **DeepSeek:** platform.deepseek.com/usage → Export, then import the `amount-….csv` from the ZIP.
-- **Cursor (Grok Build):** grok.com/dashboard/usage → Usage events → Export CSV, at most 31 days at a time.
+An export covers the whole account, so import it on one computer only.
 
-Importing the same period again changes nothing. Tokens include cache reads and writes.
+## Credits
 
-## GitHub stats
-
-Needs an `ACCESS_TOKEN` repository secret. With `"includePrivate": false` in `config.json`, a classic token without any
-scopes is enough.
-
-## License
-
+The design comes from [igorovh/github-readme](https://github.com/igorovh/github-readme). Licensed under
 [GPL-3.0](LICENSE), like the original.
