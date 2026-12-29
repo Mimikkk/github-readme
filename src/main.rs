@@ -4,6 +4,7 @@ mod dsh;
 mod github;
 mod import;
 mod render;
+mod scan;
 mod store;
 mod sync;
 

@@ -10,7 +10,6 @@ use memchr::memmem;
 use serde::Deserialize;
 
 use crate::collect::{Found, Request};
-use crate::store::local_day;
 
 #[derive(Deserialize)]
 struct Line {
@@ -53,9 +52,8 @@ fn billed_name(model: &str) -> String {
     }
 }
 
-pub fn read(path: &Path) -> Result<Found> {
+pub fn read(path: &Path, found: &mut Found) -> Result<()> {
     let session = path.parent().and_then(Path::file_name).unwrap_or_default().to_string_lossy().into_owned();
-    let mut found = Found::default();
     let mut reader = BufReader::new(zstd::Decoder::new(File::open(path)?)?);
     let tokens = memmem::Finder::new(b"\"totalTokens\"");
     let mut line = Vec::new();
@@ -69,7 +67,7 @@ pub fn read(path: &Path) -> Result<Found> {
             let (id, source) = entry.data.message.map_or((None, None), |message| (message.id, message.source));
             let model = source.and_then(|source| source.model).unwrap_or_else(|| "deepseek-flash".to_owned());
             let request = Request {
-                date: local_day(time),
+                time,
                 model: billed_name(&model),
                 tokens: entry.data.usage.total_tokens,
                 output: entry.data.usage.output_tokens,
@@ -79,7 +77,7 @@ pub fn read(path: &Path) -> Result<Found> {
         }
         line.clear();
     }
-    Ok(found)
+    Ok(())
 }
 
 #[cfg(test)]
