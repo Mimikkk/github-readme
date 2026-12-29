@@ -1,11 +1,1827 @@
 {
  "days": [
   {
+   "source": "cursor",
+   "date": "2025-11-20",
+   "model": "claude-4.5-sonnet",
+   "tokens": 5886,
+   "output": 177,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-11-23",
+   "model": "claude-4.5-sonnet",
+   "tokens": 82157,
+   "output": 1085,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-11-30",
+   "model": "claude-4.5-sonnet",
+   "tokens": 1244109,
+   "output": 23524,
+   "requests": 31
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-01",
+   "model": "claude-4.5-sonnet",
+   "tokens": 1503733,
+   "output": 29213,
+   "requests": 26
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-02",
+   "model": "claude-4.5-opus-high",
+   "tokens": 38286,
+   "output": 667,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-02",
+   "model": "composer-1",
+   "tokens": 420183,
+   "output": 11036,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-03",
+   "model": "claude-4.5-opus-high",
+   "tokens": 221723,
+   "output": 3113,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-03",
+   "model": "composer-1",
+   "tokens": 1903732,
+   "output": 30028,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-03",
+   "model": "cursor-auto",
+   "tokens": 170338,
+   "output": 5116,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-04",
+   "model": "composer-1",
+   "tokens": 237782,
+   "output": 2479,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-05",
+   "model": "claude-4.5-opus-high",
+   "tokens": 16257424,
+   "output": 77551,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-06",
+   "model": "composer-1",
+   "tokens": 149466,
+   "output": 2860,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-06",
+   "model": "cursor-auto",
+   "tokens": 204051,
+   "output": 22410,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-07",
+   "model": "composer-1",
+   "tokens": 4515229,
+   "output": 42564,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-08",
+   "model": "claude-4.5-opus-high",
+   "tokens": 5595589,
+   "output": 48910,
+   "requests": 17
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-08",
+   "model": "composer-1",
+   "tokens": 5877247,
+   "output": 78747,
+   "requests": 33
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-09",
+   "model": "composer-1",
+   "tokens": 2129583,
+   "output": 35464,
+   "requests": 8
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-10",
+   "model": "claude-4.5-opus-high",
+   "tokens": 16420553,
+   "output": 109056,
+   "requests": 39
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-10",
+   "model": "composer-1",
+   "tokens": 4344702,
+   "output": 59975,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-10",
+   "model": "gpt-5.1-codex-max",
+   "tokens": 83098,
+   "output": 1538,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-11",
+   "model": "claude-4.5-opus-high",
+   "tokens": 2271880,
+   "output": 6895,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-11",
+   "model": "cursor-auto",
+   "tokens": 9625446,
+   "output": 49142,
+   "requests": 18
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-12",
+   "model": "cursor-auto",
+   "tokens": 6025826,
+   "output": 48264,
+   "requests": 17
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-14",
+   "model": "cursor-auto",
+   "tokens": 29352,
+   "output": 1679,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-17",
+   "model": "cursor-auto",
+   "tokens": 349416,
+   "output": 6958,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-19",
+   "model": "cursor-auto",
+   "tokens": 29908486,
+   "output": 250517,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-24",
+   "model": "cursor-auto",
+   "tokens": 32037,
+   "output": 879,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2025-12-27",
+   "model": "cursor-auto",
+   "tokens": 1919298,
+   "output": 32259,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-05",
+   "model": "cursor-auto",
+   "tokens": 2185677,
+   "output": 32186,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-06",
+   "model": "cursor-auto",
+   "tokens": 5028709,
+   "output": 96495,
+   "requests": 27
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-07",
+   "model": "cursor-auto",
+   "tokens": 1576562,
+   "output": 24717,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-08",
+   "model": "composer-1",
+   "tokens": 15142252,
+   "output": 81337,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-08",
+   "model": "cursor-auto",
+   "tokens": 2922982,
+   "output": 30989,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-09",
+   "model": "composer-1",
+   "tokens": 5210230,
+   "output": 67420,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-09",
+   "model": "cursor-auto",
+   "tokens": 13726461,
+   "output": 111814,
+   "requests": 23
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-10",
+   "model": "cursor-auto",
+   "tokens": 4411488,
+   "output": 43109,
+   "requests": 13
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-11",
+   "model": "cursor-auto",
+   "tokens": 1600624,
+   "output": 28574,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-12",
+   "model": "cursor-auto",
+   "tokens": 1474762,
+   "output": 23584,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-13",
+   "model": "cursor-auto",
+   "tokens": 7578734,
+   "output": 111182,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-14",
+   "model": "gpt-5.2",
+   "tokens": 14278686,
+   "output": 124970,
+   "requests": 19
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-15",
+   "model": "gpt-5.2",
+   "tokens": 4634701,
+   "output": 44883,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-18",
+   "model": "composer-1",
+   "tokens": 112557,
+   "output": 1927,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-18",
+   "model": "cursor-auto",
+   "tokens": 259879,
+   "output": 5650,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-18",
+   "model": "gpt-5.2",
+   "tokens": 879313,
+   "output": 30219,
+   "requests": 14
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-19",
+   "model": "cursor-auto",
+   "tokens": 472699,
+   "output": 8878,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-19",
+   "model": "gpt-5.2",
+   "tokens": 1627096,
+   "output": 21262,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-19",
+   "model": "gpt-5.2-codex",
+   "tokens": 473900,
+   "output": 3655,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-21",
+   "model": "gpt-5.2",
+   "tokens": 377729,
+   "output": 20033,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-22",
+   "model": "gpt-5.2",
+   "tokens": 346002,
+   "output": 8819,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-23",
+   "model": "gpt-5.2",
+   "tokens": 86677,
+   "output": 3387,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-25",
+   "model": "gpt-5.2",
+   "tokens": 226638,
+   "output": 3230,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-26",
+   "model": "gpt-5.2",
+   "tokens": 1154538,
+   "output": 41573,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-27",
+   "model": "gpt-5.2",
+   "tokens": 3695743,
+   "output": 35589,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-28",
+   "model": "composer-1",
+   "tokens": 323710,
+   "output": 7608,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-28",
+   "model": "gpt-5.2",
+   "tokens": 1424648,
+   "output": 15532,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-29",
+   "model": "composer-1",
+   "tokens": 1472689,
+   "output": 20482,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-01-29",
+   "model": "cursor-auto",
+   "tokens": 472605,
+   "output": 10307,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-01",
+   "model": "composer-1",
+   "tokens": 1576067,
+   "output": 7407,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-04",
+   "model": "cursor-auto",
+   "tokens": 106338,
+   "output": 1760,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-05",
+   "model": "cursor-auto",
+   "tokens": 462987,
+   "output": 7069,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-05",
+   "model": "gpt-5.2",
+   "tokens": 1017688,
+   "output": 15418,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-06",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 12439215,
+   "output": 151303,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-06",
+   "model": "cursor-auto",
+   "tokens": 166903,
+   "output": 12301,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-06",
+   "model": "gpt-5.2",
+   "tokens": 1362018,
+   "output": 24405,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-07",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 5206414,
+   "output": 53980,
+   "requests": 11
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-08",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 669270,
+   "output": 33108,
+   "requests": 12
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-09",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 1107903,
+   "output": 17367,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-09",
+   "model": "gpt-5.2",
+   "tokens": 350405,
+   "output": 21401,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-10",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 1711967,
+   "output": 39589,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-10",
+   "model": "gpt-5.2",
+   "tokens": 5448256,
+   "output": 48755,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-10",
+   "model": "gpt-5.3-codex",
+   "tokens": 3902007,
+   "output": 20315,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-12",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 1042054,
+   "output": 22250,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-12",
+   "model": "gpt-5.2",
+   "tokens": 531485,
+   "output": 12273,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-13",
+   "model": "claude-4.6-opus-high-thinking",
+   "tokens": 1357804,
+   "output": 17501,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-13",
+   "model": "composer-1.5",
+   "tokens": 574469,
+   "output": 13445,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-15",
+   "model": "composer-1.5",
+   "tokens": 10174193,
+   "output": 60859,
+   "requests": 12
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-15",
+   "model": "gpt-5.2",
+   "tokens": 1622262,
+   "output": 18473,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-16",
+   "model": "composer-1.5",
+   "tokens": 4873735,
+   "output": 62831,
+   "requests": 18
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-17",
+   "model": "composer-1.5",
+   "tokens": 713207,
+   "output": 13865,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-17",
+   "model": "cursor-auto",
+   "tokens": 1040149,
+   "output": 16481,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-17",
+   "model": "gpt-5.3-codex",
+   "tokens": 1857803,
+   "output": 17506,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-19",
+   "model": "composer-1.5",
+   "tokens": 6722919,
+   "output": 58469,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-20",
+   "model": "composer-1.5",
+   "tokens": 381758,
+   "output": 8711,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-21",
+   "model": "cursor-auto",
+   "tokens": 30431545,
+   "output": 245324,
+   "requests": 75
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-22",
+   "model": "composer-1.5",
+   "tokens": 230139,
+   "output": 4906,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-22",
+   "model": "cursor-auto",
+   "tokens": 273915,
+   "output": 2785,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-23",
+   "model": "composer-1.5",
+   "tokens": 276480,
+   "output": 7744,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-24",
+   "model": "composer-1.5",
+   "tokens": 578664,
+   "output": 16520,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-25",
+   "model": "claude-4.6-sonnet-medium",
+   "tokens": 2499843,
+   "output": 15736,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-25",
+   "model": "claude-4.6-sonnet-medium-thinking",
+   "tokens": 14499073,
+   "output": 141063,
+   "requests": 20
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-25",
+   "model": "composer-1.5",
+   "tokens": 2992196,
+   "output": 38400,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-25",
+   "model": "cursor-auto",
+   "tokens": 119290,
+   "output": 2514,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-26",
+   "model": "claude-4.6-sonnet-medium-thinking",
+   "tokens": 548881,
+   "output": 10834,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-27",
+   "model": "claude-4.6-sonnet-medium",
+   "tokens": 214632,
+   "output": 1667,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-27",
+   "model": "claude-4.6-sonnet-medium-thinking",
+   "tokens": 789817,
+   "output": 5977,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-27",
+   "model": "gpt-5.3-codex",
+   "tokens": 6367760,
+   "output": 84798,
+   "requests": 61
+  },
+  {
+   "source": "cursor",
+   "date": "2026-02-28",
+   "model": "gpt-5.3-codex",
+   "tokens": 211636,
+   "output": 3915,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-02",
+   "model": "claude-4.5-sonnet",
+   "tokens": 67850,
+   "output": 1168,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-02",
+   "model": "gpt-5.3-codex",
+   "tokens": 557399,
+   "output": 15566,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-03",
+   "model": "composer-1.5",
+   "tokens": 1554800,
+   "output": 17495,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-03",
+   "model": "gpt-5.3-codex",
+   "tokens": 759492,
+   "output": 5472,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-04",
+   "model": "accounts/fireworks/models/kimi-k2p5",
+   "tokens": 151964,
+   "output": 4670,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-04",
+   "model": "composer-1.5",
+   "tokens": 1654130,
+   "output": 26732,
+   "requests": 8
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-04",
+   "model": "cursor-auto",
+   "tokens": 1342072,
+   "output": 22604,
+   "requests": 13
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-04",
+   "model": "gpt-5.3-codex",
+   "tokens": 215275,
+   "output": 5289,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-05",
+   "model": "claude-4.5-sonnet",
+   "tokens": 311151,
+   "output": 4049,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-05",
+   "model": "cursor-auto",
+   "tokens": 451943,
+   "output": 6088,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-05",
+   "model": "gpt-5.3-codex",
+   "tokens": 515055,
+   "output": 8228,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-07",
+   "model": "gpt-5.3-codex",
+   "tokens": 455588,
+   "output": 12471,
+   "requests": 17
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-08",
+   "model": "gpt-5.3-codex",
+   "tokens": 27077,
+   "output": 413,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-09",
+   "model": "composer-1.5",
+   "tokens": 3158994,
+   "output": 49004,
+   "requests": 17
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-09",
+   "model": "cursor-auto",
+   "tokens": 50183,
+   "output": 2643,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-09",
+   "model": "gpt-5.3-codex",
+   "tokens": 21244,
+   "output": 955,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-10",
+   "model": "cursor-auto",
+   "tokens": 5090160,
+   "output": 66970,
+   "requests": 32
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-11",
+   "model": "cursor-auto",
+   "tokens": 2365493,
+   "output": 16593,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-12",
+   "model": "cursor-auto",
+   "tokens": 4779031,
+   "output": 43219,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-13",
+   "model": "cursor-auto",
+   "tokens": 3181917,
+   "output": 11660,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-16",
+   "model": "cursor-auto",
+   "tokens": 6310076,
+   "output": 36002,
+   "requests": 16
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-17",
+   "model": "cursor-auto",
+   "tokens": 11476003,
+   "output": 50543,
+   "requests": 15
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-18",
+   "model": "cursor-auto",
+   "tokens": 2942890,
+   "output": 20281,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-19",
+   "model": "cursor-auto",
+   "tokens": 1683092,
+   "output": 17796,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-20",
+   "model": "composer-1.5",
+   "tokens": 234615,
+   "output": 6908,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-20",
+   "model": "composer-2-fast",
+   "tokens": 5516773,
+   "output": 64352,
+   "requests": 16
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-20",
+   "model": "cursor-auto",
+   "tokens": 700763,
+   "output": 4261,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-23",
+   "model": "composer-2-fast",
+   "tokens": 1351213,
+   "output": 29071,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-24",
+   "model": "composer-2-fast",
+   "tokens": 36990284,
+   "output": 190592,
+   "requests": 21
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-25",
+   "model": "composer-2-fast",
+   "tokens": 9998554,
+   "output": 100450,
+   "requests": 28
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-26",
+   "model": "composer-2-fast",
+   "tokens": 2400508,
+   "output": 26581,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-27",
+   "model": "composer-2-fast",
+   "tokens": 18191547,
+   "output": 174834,
+   "requests": 42
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-27",
+   "model": "gpt-5.3-codex",
+   "tokens": 970619,
+   "output": 11232,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-30",
+   "model": "composer-2-fast",
+   "tokens": 8499595,
+   "output": 88230,
+   "requests": 22
+  },
+  {
+   "source": "cursor",
+   "date": "2026-03-31",
+   "model": "composer-2-fast",
+   "tokens": 6496178,
+   "output": 76393,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-01",
+   "model": "composer-2-fast",
+   "tokens": 4321111,
+   "output": 41725,
+   "requests": 11
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-02",
+   "model": "composer-2-fast",
+   "tokens": 3181344,
+   "output": 59718,
+   "requests": 14
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-03",
+   "model": "composer-2-fast",
+   "tokens": 14355083,
+   "output": 168058,
+   "requests": 34
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-03",
+   "model": "cursor-auto",
+   "tokens": 773459,
+   "output": 19117,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-04",
+   "model": "cursor-auto",
+   "tokens": 477595,
+   "output": 3374,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-07",
+   "model": "composer-2-fast",
+   "tokens": 1148494,
+   "output": 34734,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-08",
+   "model": "composer-2",
+   "tokens": 224932,
+   "output": 3168,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-08",
+   "model": "composer-2-fast",
+   "tokens": 2380726,
+   "output": 48933,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-08",
+   "model": "gpt-5.3-codex",
+   "tokens": 7005593,
+   "output": 27218,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-09",
+   "model": "gpt-5.3-codex",
+   "tokens": 236448,
+   "output": 6153,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-10",
+   "model": "cursor-auto",
+   "tokens": 126753,
+   "output": 1715,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-10",
+   "model": "gpt-5.3-codex",
+   "tokens": 7345277,
+   "output": 58262,
+   "requests": 18
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-13",
+   "model": "composer-2",
+   "tokens": 150170,
+   "output": 3449,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-13",
+   "model": "composer-2-fast",
+   "tokens": 891238,
+   "output": 20469,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-13",
+   "model": "gpt-5.3-codex",
+   "tokens": 3273636,
+   "output": 28879,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-14",
+   "model": "gpt-5.3-codex",
+   "tokens": 1644093,
+   "output": 10586,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-15",
+   "model": "composer-2-fast",
+   "tokens": 1317450,
+   "output": 25761,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-15",
+   "model": "gpt-5.3-codex",
+   "tokens": 1414650,
+   "output": 19973,
+   "requests": 6
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-16",
+   "model": "gpt-5.3-codex",
+   "tokens": 235190,
+   "output": 2979,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-17",
+   "model": "claude-opus-4-7-thinking-high",
+   "tokens": 2703579,
+   "output": 65050,
+   "requests": 12
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-17",
+   "model": "gpt-5.3-codex",
+   "tokens": 454656,
+   "output": 5983,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-23",
+   "model": "composer-2-fast",
+   "tokens": 379436,
+   "output": 10814,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-23",
+   "model": "gpt-5.3-codex",
+   "tokens": 1209643,
+   "output": 9662,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-24",
+   "model": "composer-2-fast",
+   "tokens": 419658,
+   "output": 14353,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-24",
+   "model": "gpt-5.3-codex",
+   "tokens": 1849451,
+   "output": 25134,
+   "requests": 16
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-27",
+   "model": "gpt-5.3-codex",
+   "tokens": 236022,
+   "output": 6093,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-04-29",
+   "model": "gpt-5.3-codex",
+   "tokens": 206580,
+   "output": 2467,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-05-30",
+   "model": "composer-2.5-fast",
+   "tokens": 16420546,
+   "output": 222413,
+   "requests": 60
+  },
+  {
+   "source": "cursor",
+   "date": "2026-05-30",
+   "model": "gpt-5.5-medium",
+   "tokens": 7088204,
+   "output": 30223,
+   "requests": 11
+  },
+  {
+   "source": "cursor",
+   "date": "2026-05-31",
+   "model": "composer-2.5-fast",
+   "tokens": 34786504,
+   "output": 241405,
+   "requests": 32
+  },
+  {
+   "source": "cursor",
+   "date": "2026-05-31",
+   "model": "gpt-5.5-medium",
+   "tokens": 31174044,
+   "output": 73981,
+   "requests": 11
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-03",
+   "model": "composer-2.5-fast",
+   "tokens": 64553,
+   "output": 1586,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-03",
+   "model": "gpt-5.5-medium",
+   "tokens": 8580340,
+   "output": 37581,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-04",
+   "model": "composer-2.5-fast",
+   "tokens": 3218115,
+   "output": 53453,
+   "requests": 14
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-04",
+   "model": "cursor-auto",
+   "tokens": 1838034,
+   "output": 26011,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-05",
+   "model": "cursor-auto",
+   "tokens": 14092558,
+   "output": 171040,
+   "requests": 31
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-06",
+   "model": "cursor-auto",
+   "tokens": 1593050,
+   "output": 23452,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-07",
+   "model": "cursor-auto",
+   "tokens": 18851782,
+   "output": 263783,
+   "requests": 36
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-08",
+   "model": "cursor-auto",
+   "tokens": 5872357,
+   "output": 76137,
+   "requests": 11
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-09",
+   "model": "cursor-auto",
+   "tokens": 19258482,
+   "output": 177595,
+   "requests": 22
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-14",
+   "model": "composer-2.5-fast",
+   "tokens": 17922836,
+   "output": 145339,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-14",
+   "model": "cursor-auto",
+   "tokens": 3512327,
+   "output": 51299,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-15",
+   "model": "composer-2.5-fast",
+   "tokens": 15450685,
+   "output": 176041,
+   "requests": 35
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-16",
+   "model": "composer-2.5-fast",
+   "tokens": 15650504,
+   "output": 142391,
+   "requests": 19
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-16",
+   "model": "cursor-auto",
+   "tokens": 2432205,
+   "output": 26630,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-17",
+   "model": "composer-2.5-fast",
+   "tokens": 5684403,
+   "output": 67671,
+   "requests": 16
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-18",
+   "model": "composer-2.5",
+   "tokens": 3714309,
+   "output": 57879,
+   "requests": 18
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-18",
+   "model": "composer-2.5-fast",
+   "tokens": 2660865,
+   "output": 25277,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-19",
+   "model": "composer-2.5",
+   "tokens": 1189106,
+   "output": 11246,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-20",
+   "model": "composer-2.5",
+   "tokens": 7140307,
+   "output": 112485,
+   "requests": 21
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-21",
+   "model": "composer-2.5",
+   "tokens": 25812629,
+   "output": 261188,
+   "requests": 38
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-21",
+   "model": "composer-2.5-fast",
+   "tokens": 1000995,
+   "output": 11512,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-22",
+   "model": "composer-2.5-fast",
+   "tokens": 4753360,
+   "output": 60577,
+   "requests": 8
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-23",
+   "model": "composer-2.5",
+   "tokens": 904485,
+   "output": 9487,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-23",
+   "model": "composer-2.5-fast",
+   "tokens": 17169827,
+   "output": 151329,
+   "requests": 24
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-23",
+   "model": "cursor-auto",
+   "tokens": 833074,
+   "output": 7799,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-24",
+   "model": "cursor-auto",
+   "tokens": 11524280,
+   "output": 59462,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-25",
+   "model": "composer-2.5",
+   "tokens": 3480960,
+   "output": 40661,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-26",
+   "model": "claude-opus-4-8-thinking-high",
+   "tokens": 250835,
+   "output": 8155,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-26",
+   "model": "composer-2.5",
+   "tokens": 45452818,
+   "output": 356194,
+   "requests": 51
+  },
+  {
+   "source": "cursor",
+   "date": "2026-06-27",
+   "model": "composer-2.5",
+   "tokens": 6316162,
+   "output": 59905,
+   "requests": 10
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-04",
+   "model": "composer-2.5",
+   "tokens": 41678694,
+   "output": 356988,
+   "requests": 43
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-04",
+   "model": "cursor-auto",
+   "tokens": 472929,
+   "output": 10745,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-04",
+   "model": "gpt-5.5-medium",
+   "tokens": 2467091,
+   "output": 16338,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-05",
+   "model": "composer-2.5",
+   "tokens": 5872308,
+   "output": 62959,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-13",
+   "model": "composer-2.5",
+   "tokens": 1001652,
+   "output": 7461,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-13",
+   "model": "gpt-5.6-sol-medium",
+   "tokens": 5221362,
+   "output": 29619,
+   "requests": 7
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-14",
+   "model": "composer-2.5",
+   "tokens": 26977146,
+   "output": 307067,
+   "requests": 32
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-24",
+   "model": "composer-2.5",
+   "tokens": 1062687,
+   "output": 7037,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-24",
+   "model": "composer-2.5-fast",
+   "tokens": 307922,
+   "output": 5598,
+   "requests": 2
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-25",
+   "model": "composer-2.5",
+   "tokens": 13733938,
+   "output": 95482,
+   "requests": 41
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-25",
+   "model": "cursor-grok-4.5-high",
+   "tokens": 75724,
+   "output": 1342,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-25",
+   "model": "cursor-grok-4.5-medium",
+   "tokens": 123113,
+   "output": 5288,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-26",
+   "model": "claude-opus-5-thinking-high",
+   "tokens": 12203861,
+   "output": 105347,
+   "requests": 4
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-26",
+   "model": "composer-2.5",
+   "tokens": 13334400,
+   "output": 77020,
+   "requests": 22
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-26",
+   "model": "cursor-grok-4.5-medium",
+   "tokens": 1236441,
+   "output": 18966,
+   "requests": 3
+  },
+  {
+   "source": "cursor",
+   "date": "2026-07-28",
+   "model": "composer-2.5",
+   "tokens": 1382627,
+   "output": 16214,
+   "requests": 9
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-01",
+   "model": "claude-opus-5-thinking-high",
+   "tokens": 9342397,
+   "output": 92553,
+   "requests": 1
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-15",
+   "model": "cursor-grok-4.6-medium",
+   "tokens": 14039377,
+   "output": 83342,
+   "requests": 112
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-16",
+   "model": "cursor-grok-4.6-medium",
+   "tokens": 1034873,
+   "output": 20678,
+   "requests": 29
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-17",
+   "model": "cursor-grok-4.6-high",
+   "tokens": 3524827,
+   "output": 53256,
+   "requests": 54
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-18",
+   "model": "cursor-grok-4.6-high",
+   "tokens": 518688,
+   "output": 2243,
+   "requests": 5
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-23",
+   "model": "cursor-grok-4.6-medium",
+   "tokens": 7327136,
+   "output": 57537,
+   "requests": 72
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-27",
+   "model": "cursor-grok-4.5-high-fast",
+   "tokens": 712020,
+   "output": 17506,
+   "requests": 20
+  },
+  {
+   "source": "cursor",
+   "date": "2026-08-27",
+   "model": "cursor-grok-4.6-medium",
+   "tokens": 29481264,
+   "output": 203893,
+   "requests": 264
+  },
+  {
+   "source": "cursor",
+   "date": "2026-10-31",
+   "model": "grok-4.7-high",
+   "tokens": 80603771,
+   "output": 405777,
+   "requests": 576
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-01",
+   "model": "grok-4.7-high",
+   "tokens": 36623985,
+   "output": 294829,
+   "requests": 301
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-02",
+   "model": "grok-4.7-high",
+   "tokens": 29254543,
+   "output": 232608,
+   "requests": 254
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-08",
+   "model": "grok-4.7-high",
+   "tokens": 14444302,
+   "output": 97466,
+   "requests": 118
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-18",
+   "model": "grok-4.7-high",
+   "tokens": 565063,
+   "output": 23013,
+   "requests": 15
+  },
+  {
    "date": "2026-11-29",
    "model": "claude-opus-5-5",
    "tokens": 150876725,
    "output": 480348,
    "requests": 421
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-29",
+   "model": "cursor-auto",
+   "tokens": 46819986,
+   "output": 218815,
+   "requests": 355
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-30",
+   "model": "composer-2.5-fast",
+   "tokens": 764462,
+   "output": 7120,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-30",
+   "model": "cursor-auto",
+   "tokens": 23397071,
+   "output": 102934,
+   "requests": 182
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-30",
+   "model": "grok-4.7",
+   "tokens": 450554,
+   "output": 5033,
+   "requests": 8
+  },
+  {
+   "source": "cursor",
+   "date": "2026-11-30",
+   "model": "grok-4.7-high",
+   "tokens": 14868825,
+   "output": 67888,
+   "requests": 94
   },
   {
    "date": "2026-12-01",
@@ -34,6 +1850,14 @@
    "tokens": 46265737,
    "output": 258683,
    "requests": 250
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-04",
+   "model": "grok-4.7-high",
+   "tokens": 14827094,
+   "output": 113756,
+   "requests": 100
   },
   {
    "date": "2026-12-05",
@@ -99,6 +1923,14 @@
    "requests": 4
   },
   {
+   "source": "cursor",
+   "date": "2026-12-05",
+   "model": "grok-4.7-high",
+   "tokens": 92252596,
+   "output": 435963,
+   "requests": 636
+  },
+  {
    "date": "2026-12-06",
    "model": "claude-opus-5-5",
    "tokens": 150306613,
@@ -127,6 +1959,38 @@
    "requests": 194
   },
   {
+   "source": "cursor",
+   "date": "2026-12-06",
+   "model": "composer-2.5-fast",
+   "tokens": 1701155,
+   "output": 18927,
+   "requests": 33
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-06",
+   "model": "cursor-auto",
+   "tokens": 45997376,
+   "output": 335974,
+   "requests": 395
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-06",
+   "model": "grok-4.7-high",
+   "tokens": 5036303,
+   "output": 54900,
+   "requests": 59
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-06",
+   "model": "grok-4.7-xhigh",
+   "tokens": 505786,
+   "output": 13556,
+   "requests": 10
+  },
+  {
    "date": "2026-12-07",
    "model": "claude-opus-5-5",
    "tokens": 176793291,
@@ -139,6 +2003,22 @@
    "tokens": 9900478,
    "output": 80219,
    "requests": 46
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-07",
+   "model": "cursor-auto",
+   "tokens": 592315,
+   "output": 16812,
+   "requests": 25
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-07",
+   "model": "grok-4.7-high",
+   "tokens": 421642,
+   "output": 4316,
+   "requests": 11
   },
   {
    "date": "2026-12-08",
@@ -374,9 +2254,9 @@
   {
    "date": "2026-12-18",
    "model": "deepseek-flash",
-   "tokens": 827470326,
-   "output": 7949389,
-   "requests": 5041
+   "tokens": 827769821,
+   "output": 7958188,
+   "requests": 5068
   },
   {
    "date": "2026-12-19",
@@ -384,6 +2264,21 @@
    "tokens": 4285300,
    "output": 8133,
    "requests": 14
+  },
+  {
+   "date": "2026-12-19",
+   "model": "deepseek-flash",
+   "tokens": 872854526,
+   "output": 4036625,
+   "requests": 3531
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-19",
+   "model": "grok-4.7-high",
+   "tokens": 17085917,
+   "output": 117733,
+   "requests": 182
   },
   {
    "date": "2026-12-20",
@@ -402,9 +2297,17 @@
   {
    "date": "2026-12-20",
    "model": "deepseek-flash",
-   "tokens": 115160381,
-   "output": 561995,
-   "requests": 413
+   "tokens": 1190810745,
+   "output": 3036991,
+   "requests": 3173
+  },
+  {
+   "source": "cursor",
+   "date": "2026-12-20",
+   "model": "grok-4.7-high",
+   "tokens": 28235231,
+   "output": 284164,
+   "requests": 298
   },
   {
    "date": "2026-12-21",
@@ -451,9 +2354,9 @@
   {
    "date": "2026-12-21",
    "model": "deepseek-flash",
-   "tokens": 410011649,
-   "output": 3636384,
-   "requests": 2433
+   "tokens": 410410948,
+   "output": 3702844,
+   "requests": 2465
   },
   {
    "date": "2026-12-22",
@@ -514,9 +2417,9 @@
   {
    "date": "2026-12-29",
    "model": "claude-opus-5-6",
-   "tokens": 118612441,
-   "output": 797736,
-   "requests": 527
+   "tokens": 127004245,
+   "output": 826978,
+   "requests": 571
   }
  ],
  "sessions": {

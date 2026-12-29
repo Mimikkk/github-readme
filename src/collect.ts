@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
-import type { AiData, ModelDay } from "./ai.ts";
+import { type AiData, dayId, type ModelDay, sortDays } from "./ai.ts";
 
 const root = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude"), "projects");
 const target = join(import.meta.dirname, "..", "data", "ai.json");
@@ -45,7 +45,7 @@ for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
 
 const days = new Map<string, ModelDay>();
 for (const { date, model, tokens, output } of requests.values()) {
-  const id = `${date}|${model}`;
+  const id = dayId({ date, model, tokens, output, requests: 1 });
   const day = days.get(id) ?? { date, model, tokens: 0, output: 0, requests: 0 };
   day.tokens += tokens;
   day.output += output;
@@ -58,13 +58,13 @@ for (const date of sessionStart.values()) sessions[date] = (sessions[date] ?? 0)
 // Claude Code deletes old transcripts, so a day already saved never shrinks.
 const saved: AiData = existsSync(target) ? JSON.parse(readFileSync(target, "utf8")) : { days: [], sessions: {} };
 for (const old of saved.days) {
-  const id = `${old.date}|${old.model}`;
+  const id = dayId(old);
   if (old.tokens > (days.get(id)?.tokens ?? 0)) days.set(id, old);
 }
 for (const [date, n] of Object.entries(saved.sessions)) sessions[date] = Math.max(n, sessions[date] ?? 0);
 
 const data: AiData = {
-  days: [...days.values()].filter((d) => d.tokens > 0).sort((a, b) => a.date.localeCompare(b.date) || a.model.localeCompare(b.model)),
+  days: sortDays(days.values()).filter((d) => d.tokens > 0),
   sessions: Object.fromEntries(Object.entries(sessions).sort()),
 };
 writeFileSync(target, `${JSON.stringify(data, null, 1)}\n`);

@@ -1,6 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 
-export interface ModelDay { date: string; model: string; tokens: number; output: number; requests: number }
+// Cursor days are kept apart, because the same model can also run in Claude Code on the same day.
+export interface ModelDay { source?: "cursor"; date: string; model: string; tokens: number; output: number; requests: number }
+export const dayId = (d: ModelDay) => `${d.date}|${d.source ?? ""}|${d.model}`;
+export const sortDays = (days: Iterable<ModelDay>) => [...days].sort((a, b) => dayId(a).localeCompare(dayId(b)));
+
 export interface AiData { days: ModelDay[]; sessions: Record<string, number> }
 
 export interface Day {

@@ -170,9 +170,9 @@ function aiSection(config: Config, ai: AiStats, t: Theme, y: number, ms: number)
     height: 200,
     body: `
 ${eyebrow(X0, y, "AI usage", ms)}
-<text x="${X1}" y="${y}" text-anchor="end" font-size="10" class="up" style="${delay(ms)}">via claude code logs</text>
+<text x="${X1}" y="${y}" text-anchor="end" font-size="10" class="up" style="${delay(ms)}">via claude code, deepseek and cursor</text>
 <text x="${X0 - 3}" y="${y + 70}" class="serif up" font-size="64" style="${delay(ms + 40)}">${compact(ai.totalTokens)}</text>
-<text x="${X0}" y="${y + 100}" class="up" font-size="14" style="${delay(ms + 100)}">tokens across ${int(ai.sessionCount)} sessions since ${esc(since)}</text>
+<text x="${X0}" y="${y + 100}" class="up" font-size="14" style="${delay(ms + 100)}">tokens since ${esc(since)}</text>
 ${stat(sx - 104, y + 52, compact(inputTokens), "input tokens", 26, ms + 80)}
 ${stat(sx, y + 52, compact(ai.outputTokens), "output tokens", 26, ms + 120)}
 ${stat(sx + 104, y + 52, int(ai.activeDays), "active days", 26, ms + 160)}
@@ -207,6 +207,7 @@ function activitySection(ai: AiStats, t: Theme, y: number, ms: number): Section 
   // Columns stretch to fill the space up to the stats; rows keep a fixed pitch.
   const colStep = Math.min(24, (sx - 56 - gx) / Math.max(weeks - 1, 1));
   const rowStep = 16;
+  const radius = r2(Math.min(6, colStep * 0.42));
   const cells: string[] = [];
   const months: string[] = [];
   let lastMonth = -1;
@@ -224,8 +225,8 @@ function activitySection(ai: AiStats, t: Theme, y: number, ms: number): Section 
     const anim = `class="pop" style="transform-origin:${cx}px ${cy}px;${delay(ms + 60 + col * 28 + row * 12)}"`;
     cells.push(
       tokens === 0
-        ? `<circle cx="${cx}" cy="${cy}" r="2" fill="${t.seed}" ${anim}/>`
-        : `<circle cx="${cx}" cy="${cy}" r="6" fill="${t.heat[thresholds.filter((th) => tokens > th).length]}" ${anim}/>`,
+        ? `<circle cx="${cx}" cy="${cy}" r="${r2(radius / 3)}" fill="${t.seed}" ${anim}/>`
+        : `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${t.heat[thresholds.filter((th) => tokens > th).length]}" ${anim}/>`,
     );
   }
   const [peakDate, peakTokens] = [...perDay.entries()].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];

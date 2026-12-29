@@ -8,6 +8,7 @@
   },
   "scripts": {
     "collect": "node src/collect.ts",
+    "import": "node src/import.ts",
     "generate": "node src/main.ts",
     "typecheck": "tsc"
   },
