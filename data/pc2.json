@@ -1,0 +1,83 @@
+{
+ "days": [
+  {
+   "date": "2026-11-29",
+   "model": "claude-opus-5-5",
+   "tokens": 629937,
+   "output": 3182,
+   "requests": 12
+  },
+  {
+   "date": "2026-11-30",
+   "model": "claude-opus-5-5",
+   "tokens": 5858977,
+   "output": 32996,
+   "requests": 64
+  },
+  {
+   "date": "2026-12-23",
+   "model": "claude-opus-5-6",
+   "tokens": 82653329,
+   "output": 1862914,
+   "requests": 449
+  },
+  {
+   "date": "2026-12-24",
+   "model": "claude-haiku-5-5",
+   "tokens": 56900,
+   "output": 9468,
+   "requests": 5
+  },
+  {
+   "date": "2026-12-24",
+   "model": "claude-opus-5-6",
+   "tokens": 352330652,
+   "output": 1261831,
+   "requests": 727
+  },
+  {
+   "date": "2026-12-25",
+   "model": "claude-haiku-5-5",
+   "tokens": 10056,
+   "output": 911,
+   "requests": 2
+  },
+  {
+   "date": "2026-12-25",
+   "model": "claude-opus-5-6",
+   "tokens": 43695381,
+   "output": 122858,
+   "requests": 117
+  },
+  {
+   "date": "2026-12-26",
+   "model": "claude-opus-5-6",
+   "tokens": 349930624,
+   "output": 1824741,
+   "requests": 960
+  },
+  {
+   "date": "2026-12-27",
+   "model": "claude-haiku-5-5",
+   "tokens": 286254,
+   "output": 12180,
+   "requests": 8
+  },
+  {
+   "date": "2026-12-27",
+   "model": "claude-opus-5-6",
+   "tokens": 220968886,
+   "output": 965692,
+   "requests": 416
+  }
+ ],
+ "sessions": {
+  "2026-11-29": 1,
+  "2026-11-30": 1,
+  "2026-12-23": 15,
+  "2026-12-24": 7,
+  "2026-12-25": 3,
+  "2026-12-26": 7,
+  "2026-12-27": 2
+ }
+}
