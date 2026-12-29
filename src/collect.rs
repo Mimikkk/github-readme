@@ -1,66 +1,71 @@
 //! Reads the usage that agents leave on this computer.
 
 use std::collections::{HashMap, HashSet};
-use std::fs::{self, File};
-use std::io::{BufRead, BufReader};
+use std::env;
+use std::fs;
+use std::ops::Range;
 use std::path::{Path, PathBuf};
-use std::{env, io};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::{io, thread};
 
 use anyhow::{Context, Result};
 use chrono::{DateTime, Local, NaiveDate, Utc};
 use memchr::memmem;
-use rayon::prelude::*;
 use serde::Deserialize;
 use walkdir::WalkDir;
 
-use crate::dsh;
 use crate::store::{ModelDay, Store, Tally, local_day};
+use crate::{dsh, scan};
 
 pub struct Request {
-    pub date: NaiveDate,
+    pub time: DateTime<Utc>,
     pub model: String,
     pub tokens: u64,
     pub output: u64,
 }
 
-/// Requests by id and the first day of every session.
+/// Requests by id and the start of every session.
 #[derive(Default)]
 pub struct Found {
     requests: HashMap<String, Request>,
-    sessions: HashMap<String, NaiveDate>,
+    sessions: HashMap<String, DateTime<Utc>>,
 }
 
 impl Found {
     /// One response spans several lines, and resumed sessions copy old ones: each request counts once, with its
-    /// largest total and its earliest day.
+    /// largest total and its earliest time.
     pub fn add(&mut self, id: String, session: Option<String>, request: Request) {
         if let Some(session) = session {
-            let start = self.sessions.entry(session).or_insert(request.date);
-            *start = request.date.min(*start);
+            let start = self.sessions.entry(session).or_insert(request.time);
+            *start = request.time.min(*start);
         }
         self.add_request(id, request);
     }
 
     fn add_request(&mut self, id: String, mut request: Request) {
         if let Some(seen) = self.requests.get_mut(&id) {
-            request.date = request.date.min(seen.date);
+            request.time = request.time.min(seen.time);
             if (request.tokens, request.output) > (seen.tokens, seen.output) {
                 *seen = request;
             } else {
-                seen.date = request.date;
+                seen.time = request.time;
             }
         } else {
             self.requests.insert(id, request);
         }
     }
 
-    pub fn join(mut self, other: Self) -> Self {
+    pub fn join(mut self, mut other: Self) -> Self {
+        if self.requests.len() < other.requests.len() {
+            std::mem::swap(&mut self, &mut other);
+        }
         for (id, request) in other.requests {
             self.add_request(id, request);
         }
-        for (session, date) in other.sessions {
-            let start = self.sessions.entry(session).or_insert(date);
-            *start = date.min(*start);
+        for (session, time) in other.sessions {
+            let start = self.sessions.entry(session).or_insert(time);
+            *start = time.min(*start);
         }
         self
     }
@@ -112,30 +117,74 @@ struct Message {
     usage: Usage,
 }
 
-fn read_transcript(path: &Path) -> io::Result<Found> {
-    let mut found = Found::default();
-    let mut reader = BufReader::with_capacity(1 << 20, File::open(path)?);
-    let usage = memmem::Finder::new(b"\"usage\"");
-    let mut line = Vec::new();
-    while reader.read_until(b'\n', &mut line)? > 0 {
-        // Lines of other kinds, and a line still being written, do not parse.
-        if usage.find(&line).is_some()
-            && let Ok(entry) = serde_json::from_slice::<TranscriptLine>(&line)
-            && entry.kind == "assistant"
-            && entry.message.model != "<synthetic>"
-        {
-            let id = format!("{}|{}", entry.message.id, entry.request_id.unwrap_or_default());
-            let request = Request {
-                date: local_day(entry.timestamp),
-                tokens: entry.message.usage.total(),
-                output: entry.message.usage.output(),
-                model: entry.message.model,
-            };
-            found.add(id, entry.session_id, request);
+/// Large files are read in pieces, so that one of them does not keep a single core busy while the others wait.
+const PIECE: u64 = 16 << 20;
+
+enum Job {
+    Dsh(PathBuf),
+    Transcript(Arc<Path>, Range<u64>),
+}
+
+fn plan(projects: &Path, dsh: &Path) -> Result<Vec<Job>> {
+    let sized = |path: PathBuf| fs::metadata(&path).map(|metadata| (metadata.len(), path));
+    // Compressed files cannot be split, so the largest go first.
+    let mut sessions = files(dsh, ".jsonl.zstd").into_iter().map(sized).collect::<io::Result<Vec<_>>>()?;
+    sessions.sort_unstable_by(|a, b| b.cmp(a));
+    let mut jobs: Vec<_> = sessions.into_iter().map(|(_, path)| Job::Dsh(path)).collect();
+    let mut pieces = Vec::new();
+    for (size, path) in files(projects, ".jsonl").into_iter().map(sized).collect::<io::Result<Vec<_>>>()? {
+        let path = Arc::<Path>::from(path);
+        for start in (0..size).step_by(PIECE as usize) {
+            pieces.push((start as f64 / size as f64, path.clone(), start..size.min(start + PIECE)));
         }
-        line.clear();
     }
-    Ok(found)
+    // Reads of one file block each other, so pieces of a large file are spread over the whole list.
+    pieces.sort_by(|a, b| a.0.total_cmp(&b.0));
+    jobs.extend(pieces.into_iter().map(|(_, path, piece)| Job::Transcript(path, piece)));
+    Ok(jobs)
+}
+
+/// Every thread takes the next job until none is left.
+fn read_all(jobs: &[Job]) -> Result<Found> {
+    let usage = memmem::Finder::new(b"\"usage\"");
+    let next = AtomicUsize::new(0);
+    let work = || {
+        let (mut found, mut buffer) = (Found::default(), Vec::new());
+        while let Some(job) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
+            match job {
+                Job::Dsh(path) => {
+                    dsh::read(path, &mut found).with_context(|| format!("cannot read {}", path.display()))
+                }
+                Job::Transcript(path, piece) => {
+                    scan::lines_with(path, piece.clone(), &usage, &mut buffer, |line| add_response(&mut found, line))
+                        .with_context(|| format!("cannot read {}", path.display()))
+                }
+            }?;
+        }
+        Ok(found)
+    };
+    thread::scope(|scope| {
+        // The limit is memory, so a second thread per core only burns power.
+        let cores = thread::available_parallelism().map_or(1, |threads| threads.get().div_ceil(2));
+        let workers: Vec<_> = (0..cores).map(|_| scope.spawn(work)).collect();
+        workers
+            .into_iter()
+            .map(|worker| worker.join().expect("a worker panicked"))
+            .reduce(|a, b| Ok(a?.join(b?)))
+            .unwrap()
+    })
+}
+
+fn add_response(found: &mut Found, line: &[u8]) {
+    // Lines of other kinds, and a line still being written, do not parse.
+    let Ok(TranscriptLine { kind, timestamp, session_id, request_id, message }) = serde_json::from_slice(line) else {
+        return;
+    };
+    if kind == "assistant" && message.model != "<synthetic>" {
+        let id = format!("{}|{}", message.id, request_id.unwrap_or_default());
+        let (tokens, output) = (message.usage.total(), message.usage.output());
+        found.add(id, session_id, Request { time: timestamp, model: message.model, tokens, output });
+    }
 }
 
 /// Scripts that call a model API directly append lines like this to `usage-log.jsonl`.
@@ -155,8 +204,7 @@ fn read_script_log(path: &Path) -> Result<Found> {
     for (number, line) in fs::read_to_string(path)?.lines().enumerate().filter(|(_, line)| !line.trim().is_empty()) {
         match serde_json::from_str::<LogLine>(line) {
             Ok(LogLine { timestamp, id, model, usage }) => {
-                let request =
-                    Request { date: local_day(timestamp), model, tokens: usage.total(), output: usage.output() };
+                let request = Request { time: timestamp, model, tokens: usage.total(), output: usage.output() };
                 found.add(format!("log|{id}"), None, request);
             }
             Err(error) => eprintln!("Skipped line {} of {}: {error}", number + 1, path.display()),
@@ -184,7 +232,7 @@ struct ModelUsage {
 }
 
 /// Counts workers that ran without saving a transcript; the others are already in `sessions`.
-fn read_results(dirs: &[PathBuf], sessions: &HashMap<String, NaiveDate>, tally: &mut Tally) -> Result<()> {
+fn read_results(dirs: &[PathBuf], sessions: &HashMap<String, DateTime<Utc>>, tally: &mut Tally) -> Result<()> {
     let mut seen = HashSet::new();
     for path in dirs.iter().flat_map(|dir| files(dir, ".json")) {
         // Other JSON files in these folders, and results still being written, do not parse.
@@ -219,6 +267,17 @@ fn read_results(dirs: &[PathBuf], sessions: &HashMap<String, NaiveDate>, tally: 
     Ok(())
 }
 
+/// Remembers local days, because asking Windows about time zones takes longer than parsing a response.
+#[derive(Default)]
+struct Calendar(HashMap<i64, NaiveDate>);
+
+impl Calendar {
+    fn day(&mut self, time: DateTime<Utc>) -> NaiveDate {
+        // Every time zone changes its date on a quarter of an hour.
+        *self.0.entry(time.timestamp().div_euclid(15 * 60)).or_insert_with(|| local_day(time))
+    }
+}
+
 pub fn files(root: &Path, suffix: &str) -> Vec<PathBuf> {
     WalkDir::new(root)
         .into_iter()
@@ -233,25 +292,19 @@ pub fn run(data: &Path, results: &[PathBuf]) -> Result<String> {
     let folder = |variable: &str, name: &str| env::var_os(variable).map_or_else(|| home.join(name), PathBuf::from);
     let claude = folder("CLAUDE_CONFIG_DIR", ".claude");
 
-    let transcripts = files(&claude.join("projects"), ".jsonl")
-        .par_iter()
-        .map(|path| read_transcript(path).with_context(|| format!("cannot read {}", path.display())))
-        .try_reduce(Found::default, |a, b| Ok(a.join(b)))?;
-    let sessions = files(&folder("DSH_HOME", ".dsh").join("sessions"), ".jsonl.zstd")
-        .par_iter()
-        .map(|path| dsh::read(path).with_context(|| format!("cannot read {}", path.display())))
-        .try_reduce(Found::default, |a, b| Ok(a.join(b)))?;
-    let found = transcripts.join(sessions).join(read_script_log(&claude.join("usage-log.jsonl"))?);
+    let jobs = plan(&claude.join("projects"), &folder("DSH_HOME", ".dsh").join("sessions"))?;
+    let found = read_all(&jobs)?.join(read_script_log(&claude.join("usage-log.jsonl"))?);
 
+    let mut calendar = Calendar::default();
     let mut tally = Tally::default();
-    for Request { date, model, tokens, output } in found.requests.into_values().filter(|request| request.tokens > 0) {
-        tally.add(ModelDay { source: None, date, model, tokens, output, requests: 1 });
+    for Request { time, model, tokens, output } in found.requests.into_values().filter(|request| request.tokens > 0) {
+        tally.add(ModelDay { source: None, date: calendar.day(time), model, tokens, output, requests: 1 });
     }
     read_results(results, &found.sessions, &mut tally)?;
 
     let mut started = HashMap::<NaiveDate, u64>::new();
-    for date in found.sessions.into_values() {
-        *started.entry(date).or_default() += 1;
+    for time in found.sessions.into_values() {
+        *started.entry(calendar.day(time)).or_default() += 1;
     }
     let mut store = Store::load(data)?;
     store.merge(tally);
@@ -268,7 +321,12 @@ mod tests {
     use super::*;
 
     fn request(day: u32, tokens: u64) -> Request {
-        Request { date: NaiveDate::from_ymd_opt(2026, 12, day).unwrap(), model: "m".into(), tokens, output: 0 }
+        Request {
+            time: DateTime::from_timestamp(i64::from(day) * 86_400, 0).unwrap(),
+            model: "m".into(),
+            tokens,
+            output: 0,
+        }
     }
 
     #[test]
@@ -279,7 +337,7 @@ mod tests {
         second.add("a".into(), Some("s".into()), request(10, 3));
         let found = first.join(second);
         assert_eq!((found.requests.len(), found.requests["a"].tokens), (1, 5));
-        assert_eq!(found.requests["a"].date, found.sessions["s"]);
+        assert_eq!(found.requests["a"].time, found.sessions["s"]);
     }
 
     #[test]

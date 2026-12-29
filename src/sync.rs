@@ -28,9 +28,16 @@ fn steps(log: &mut File) -> Result<()> {
         git(log, &["commit", "-m", "Update AI usage", "--", file])?;
     }
     // Always pushed, so a commit left from a day without internet goes out too.
-    git(log, &["pull", "--rebase", "--autostash", "origin", "main"])?;
-    git(log, &["push", "origin", "HEAD:main"])?;
-    Ok(())
+    // Another computer may push between the two commands, as they all start at the same hour.
+    let mut attempts = 3;
+    loop {
+        git(log, &["pull", "--rebase", "--autostash", "origin", "main"])?;
+        attempts -= 1;
+        match git(log, &["push", "origin", "HEAD:main"]) {
+            Err(_) if attempts > 0 => {}
+            result => return result.map(drop),
+        }
+    }
 }
 
 pub fn run() -> Result<()> {
