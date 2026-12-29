@@ -10,20 +10,22 @@ use memchr::{memchr, memmem, memrchr};
 /// Blocks fit in the L2 cache, so the search never waits for memory.
 const BLOCK: usize = 512 << 10;
 
-/// Calls `visit` with every line that starts inside `range` and contains `needle`.
+/// Calls `visit` with every line that starts inside `range` and contains `needle`. Returns where the last whole line it
+/// has read ends, unless none ended.
 pub fn lines_with(
     path: &Path,
     range: Range<u64>,
     needle: &memmem::Finder,
     buffer: &mut Vec<u8>,
     mut visit: impl FnMut(&[u8]),
-) -> io::Result<()> {
+) -> io::Result<Option<u64>> {
     let mut file = File::open(path)?;
     // The byte before the range tells whether the range begins with a new line.
     let mut offset = range.start.saturating_sub(1);
     file.seek(SeekFrom::Start(offset))?;
     let mut skipping = range.start > 0;
     let mut kept = 0;
+    let mut end = None;
     while offset < range.end {
         if buffer.len() < kept + BLOCK {
             buffer.resize(kept + BLOCK, 0);
@@ -49,7 +51,7 @@ pub fn lines_with(
             let from = memrchr(b'\n', &buffer[start..hit]).map_or(start, |newline| start + newline + 1);
             let to = memchr(b'\n', &buffer[hit..whole]).map_or(whole, |newline| hit + newline + 1);
             if offset + from as u64 >= range.end {
-                return Ok(());
+                return Ok(Some(offset + from as u64));
             }
             visit(&buffer[from..to]);
             start = to;
@@ -60,8 +62,9 @@ pub fn lines_with(
         buffer.copy_within(whole..filled, 0);
         kept = filled - whole;
         offset += whole as u64;
+        end = Some(offset);
     }
-    Ok(())
+    Ok(end)
 }
 
 #[cfg(test)]

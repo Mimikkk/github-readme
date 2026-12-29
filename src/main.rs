@@ -1,3 +1,4 @@
+mod cache;
 mod collect;
 mod config;
 mod dsh;

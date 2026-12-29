@@ -18,6 +18,9 @@ languages of my public repositories and how many tokens my AI agents use.
 The data files hold only dates, model names and counts: no prompts, paths or project names. Agents delete old logs, so a
 day that is already saved never shrinks.
 
+`collect.cache` remembers how far every log has been read, so a run reads only what is new. It stays on the computer, and
+deleting it is safe: the next run reads everything again.
+
 | Source | Read from |
 | --- | --- |
 | Claude Code | `~/.claude/projects` |

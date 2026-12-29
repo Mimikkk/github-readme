@@ -67,7 +67,7 @@ pub fn read(path: &Path, found: &mut Found) -> Result<()> {
             let (id, source) = entry.data.message.map_or((None, None), |message| (message.id, message.source));
             let model = source.and_then(|source| source.model).unwrap_or_else(|| "deepseek-flash".to_owned());
             let request = Request {
-                time,
+                time: time.timestamp(),
                 model: billed_name(&model),
                 tokens: entry.data.usage.total_tokens,
                 output: entry.data.usage.output_tokens,

@@ -1,3 +1,5 @@
 target/
 out/
 local.json
+collect.cache
+collect.tmp
