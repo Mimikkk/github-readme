@@ -1,4 +1,4 @@
-// Reads local Claude Code transcripts, worker results and script logs, and merges daily totals into data/ai.json.
+// Reads local Claude Code transcripts, dsh sessions, worker results and script logs, and merges daily totals into data/ai.json.
 // Only dates, model names and counts are written: no prompts, paths or project names.
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 
 import { type AiData, dayId, type ModelDay, sortDays } from "./ai.ts";
+import { readDsh } from "./dsh.ts";
 
 const claudeDir = process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude");
 const root = join(claudeDir, "projects");
@@ -42,6 +43,14 @@ for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
     const start = sessionStart.get(entry.sessionId);
     if (!start || date < start) sessionStart.set(entry.sessionId, date);
   }
+}
+
+for (const { id, sessionId, time, model, tokens, output } of readDsh(process.env.DSH_HOME ?? join(homedir(), ".dsh"))) {
+  const date = localDay(new Date(time).toISOString());
+  // DeepSeek bills versioned names such as deepseek-v4-flash as deepseek-flash, and its exports use that name.
+  requests.set(`dsh|${id}`, { date, model: model.replace(/^deepseek-v[\d.]+-/, "deepseek-"), tokens, output });
+  const start = sessionStart.get(sessionId);
+  if (!start || date < start) sessionStart.set(sessionId, date);
 }
 
 // Scripts that call a model API directly append {"timestamp", "id", "model", "usage"} lines to this log.

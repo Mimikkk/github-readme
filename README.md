@@ -9,7 +9,7 @@ Claude Code transcripts and usage exports instead of tokenmaxxing.sh.
 ## AI usage
 
 ```sh
-npm run collect            # Claude Code: merges ~/.claude/projects into data/ai.json
+npm run collect            # Claude Code and dsh: merges local sessions into data/ai.json
 npm run import -- *.csv    # DeepSeek and Cursor: merges usage exports into data/ai.json
 ```
 
@@ -17,7 +17,7 @@ npm run import -- *.csv    # DeepSeek and Cursor: merges usage exports into data
 `sync.ps1` collects and pushes; a Windows scheduled task runs it every day. Claude Code deletes old transcripts, so days
 already in the file are kept.
 
-`npm run collect` also reads two more sources:
+`npm run collect` also reads two more sources (agents started by Orca need nothing extra: Claude Code and dsh keep their own logs):
 
 - **Worker results:** folders with `claude -p --output-format json` output, listed in `sources.local.json` (not committed) as
   `{ "results": ["C:/path/to/results"] }`. Sessions that also have a transcript are counted once.
