@@ -2417,9 +2417,9 @@
   {
    "date": "2026-12-29",
    "model": "claude-opus-5-6",
-   "tokens": 127004245,
-   "output": 826978,
-   "requests": 571
+   "tokens": 130727234,
+   "output": 843241,
+   "requests": 585
   }
  ],
  "sessions": {
