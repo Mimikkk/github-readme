@@ -1,15 +1,24 @@
 {
-  "name": "igor",
+  "name": "Mimikkk",
   "greeting": "hi, i’m",
   "bio": [
-    "developer, mostly typescript and java.",
-    "building **Enhancer**, a browser extension for twitch and kick."
+    "software engineer. mostly rust and typescript, with some python.",
+    "**oxidizing** the world, one crate at a time.",
+    "orchestrating **ai agents** to build everything from game plugins and web apps to hardware drivers."
   ],
-  "owners": "auto",
-  "includePrivate": true,
-  "excludeRepos": ["igorovh/github-readme"],
-  "excludeLanguages": [],
+  "owners": [
+    "Mimikkk"
+  ],
+  "includePrivate": false,
+  "excludeRepos": [
+    "Mimikkk/github-readme"
+  ],
+  "excludeLanguages": [
+    "Jupyter Notebook",
+    "HTML",
+    "CSS",
+    "Java"
+  ],
   "languages": 7,
-  "tokenmaxxing": "igorovh",
   "models": 5
 }

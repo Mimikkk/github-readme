@@ -1,0 +1,548 @@
+{
+ "days": [
+  {
+   "date": "2026-11-29",
+   "model": "claude-opus-5-5",
+   "tokens": 150876725,
+   "output": 480348,
+   "requests": 421
+  },
+  {
+   "date": "2026-12-01",
+   "model": "claude-opus-5-5",
+   "tokens": 9173799,
+   "output": 130932,
+   "requests": 124
+  },
+  {
+   "date": "2026-12-02",
+   "model": "claude-opus-5-5",
+   "tokens": 2060201,
+   "output": 19331,
+   "requests": 32
+  },
+  {
+   "date": "2026-12-03",
+   "model": "claude-opus-5-5",
+   "tokens": 299385,
+   "output": 4281,
+   "requests": 6
+  },
+  {
+   "date": "2026-12-04",
+   "model": "claude-opus-5-5",
+   "tokens": 46265737,
+   "output": 258683,
+   "requests": 250
+  },
+  {
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "tokens": 247823,
+   "output": 13406,
+   "requests": 15
+  },
+  {
+   "date": "2026-12-05",
+   "model": "claude-opus-5-5",
+   "tokens": 153765711,
+   "output": 544700,
+   "requests": 627
+  },
+  {
+   "date": "2026-12-05",
+   "model": "claude-sonnet-5-5",
+   "tokens": 1036334,
+   "output": 37553,
+   "requests": 30
+  },
+  {
+   "date": "2026-12-05",
+   "model": "gkc-gpt-oss",
+   "tokens": 1108674,
+   "output": 58541,
+   "requests": 72
+  },
+  {
+   "date": "2026-12-05",
+   "model": "gkc-qwen3.6",
+   "tokens": 1012,
+   "output": 89,
+   "requests": 1
+  },
+  {
+   "date": "2026-12-05",
+   "model": "gpt-oss:20b",
+   "tokens": 9375,
+   "output": 4413,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-05",
+   "model": "qwen3-coder",
+   "tokens": 2393,
+   "output": 146,
+   "requests": 2
+  },
+  {
+   "date": "2026-12-05",
+   "model": "qwen3-coder:30b",
+   "tokens": 3618,
+   "output": 288,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-05",
+   "model": "qwen3.6:27b",
+   "tokens": 3169,
+   "output": 56,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-06",
+   "model": "claude-opus-5-5",
+   "tokens": 150306613,
+   "output": 455654,
+   "requests": 326
+  },
+  {
+   "date": "2026-12-06",
+   "model": "claude-sonnet-5-5",
+   "tokens": 36999804,
+   "output": 225606,
+   "requests": 272
+  },
+  {
+   "date": "2026-12-06",
+   "model": "gpt-oss",
+   "tokens": 14014,
+   "output": 3073,
+   "requests": 8
+  },
+  {
+   "date": "2026-12-06",
+   "model": "gpt-oss-20b",
+   "tokens": 2651349,
+   "output": 131210,
+   "requests": 194
+  },
+  {
+   "date": "2026-12-07",
+   "model": "claude-opus-5-5",
+   "tokens": 176793291,
+   "output": 612863,
+   "requests": 632
+  },
+  {
+   "date": "2026-12-07",
+   "model": "claude-sonnet-5-5",
+   "tokens": 9900478,
+   "output": 80219,
+   "requests": 46
+  },
+  {
+   "date": "2026-12-08",
+   "model": "claude-haiku-5-5",
+   "tokens": 215696,
+   "output": 6576,
+   "requests": 6
+  },
+  {
+   "date": "2026-12-08",
+   "model": "claude-opus-5-5",
+   "tokens": 27724226,
+   "output": 191032,
+   "requests": 162
+  },
+  {
+   "date": "2026-12-08",
+   "model": "claude-sonnet-5-5",
+   "tokens": 8624153,
+   "output": 57595,
+   "requests": 44
+  },
+  {
+   "date": "2026-12-09",
+   "model": "claude-fable-5-2",
+   "tokens": 55844609,
+   "output": 339873,
+   "requests": 273
+  },
+  {
+   "date": "2026-12-09",
+   "model": "claude-opus-5-5",
+   "tokens": 340234036,
+   "output": 1524129,
+   "requests": 1668
+  },
+  {
+   "date": "2026-12-09",
+   "model": "claude-sonnet-5-5",
+   "tokens": 74196593,
+   "output": 599633,
+   "requests": 524
+  },
+  {
+   "date": "2026-12-10",
+   "model": "claude-fable-5-2",
+   "tokens": 10729840,
+   "output": 62799,
+   "requests": 64
+  },
+  {
+   "date": "2026-12-10",
+   "model": "claude-haiku-5-5",
+   "tokens": 486962,
+   "output": 23676,
+   "requests": 9
+  },
+  {
+   "date": "2026-12-10",
+   "model": "claude-opus-5-5",
+   "tokens": 109044349,
+   "output": 589099,
+   "requests": 631
+  },
+  {
+   "date": "2026-12-10",
+   "model": "claude-sonnet-5-5",
+   "tokens": 144483157,
+   "output": 1027067,
+   "requests": 849
+  },
+  {
+   "date": "2026-12-11",
+   "model": "claude-fable-5-2",
+   "tokens": 44838465,
+   "output": 293206,
+   "requests": 244
+  },
+  {
+   "date": "2026-12-11",
+   "model": "claude-opus-5-5",
+   "tokens": 42741334,
+   "output": 297152,
+   "requests": 259
+  },
+  {
+   "date": "2026-12-11",
+   "model": "claude-sonnet-5-5",
+   "tokens": 169161875,
+   "output": 888971,
+   "requests": 953
+  },
+  {
+   "date": "2026-12-12",
+   "model": "claude-fable-5-2",
+   "tokens": 46051611,
+   "output": 274843,
+   "requests": 279
+  },
+  {
+   "date": "2026-12-12",
+   "model": "claude-haiku-5-5",
+   "tokens": 119377,
+   "output": 12647,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-12",
+   "model": "claude-opus-5-5",
+   "tokens": 5179006,
+   "output": 23093,
+   "requests": 37
+  },
+  {
+   "date": "2026-12-12",
+   "model": "claude-sonnet-5-5",
+   "tokens": 402638243,
+   "output": 2077546,
+   "requests": 2029
+  },
+  {
+   "date": "2026-12-13",
+   "model": "claude-fable-5-2",
+   "tokens": 10709062,
+   "output": 60672,
+   "requests": 70
+  },
+  {
+   "date": "2026-12-13",
+   "model": "claude-opus-5-5",
+   "tokens": 893138146,
+   "output": 2987835,
+   "requests": 4662
+  },
+  {
+   "date": "2026-12-13",
+   "model": "claude-sonnet-5-5",
+   "tokens": 68925040,
+   "output": 325244,
+   "requests": 585
+  },
+  {
+   "date": "2026-12-14",
+   "model": "claude-fable-5-2",
+   "tokens": 10019749,
+   "output": 94916,
+   "requests": 65
+  },
+  {
+   "date": "2026-12-14",
+   "model": "claude-haiku-5-5",
+   "tokens": 178219,
+   "output": 8355,
+   "requests": 8
+  },
+  {
+   "date": "2026-12-14",
+   "model": "claude-opus-5-5",
+   "tokens": 779820669,
+   "output": 2912721,
+   "requests": 4973
+  },
+  {
+   "date": "2026-12-14",
+   "model": "claude-sonnet-5-5",
+   "tokens": 16443843,
+   "output": 96508,
+   "requests": 261
+  },
+  {
+   "date": "2026-12-15",
+   "model": "claude-opus-5-5",
+   "tokens": 805734995,
+   "output": 2601487,
+   "requests": 4821
+  },
+  {
+   "date": "2026-12-15",
+   "model": "claude-sonnet-5-5",
+   "tokens": 294044,
+   "output": 6791,
+   "requests": 9
+  },
+  {
+   "date": "2026-12-16",
+   "model": "claude-opus-5-5",
+   "tokens": 372792474,
+   "output": 1363886,
+   "requests": 2340
+  },
+  {
+   "date": "2026-12-17",
+   "model": "claude-fable-5-2",
+   "tokens": 3729370,
+   "output": 77483,
+   "requests": 29
+  },
+  {
+   "date": "2026-12-17",
+   "model": "claude-opus-5-5",
+   "tokens": 198818390,
+   "output": 840194,
+   "requests": 1003
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-fable-5-2",
+   "tokens": 78980457,
+   "output": 452785,
+   "requests": 433
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-haiku-5-5",
+   "tokens": 156954,
+   "output": 6881,
+   "requests": 6
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-opus-5-5",
+   "tokens": 120204402,
+   "output": 1022082,
+   "requests": 1309
+  },
+  {
+   "date": "2026-12-18",
+   "model": "claude-sonnet-5-5",
+   "tokens": 141263,
+   "output": 2665,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-18",
+   "model": "deepseek-flash",
+   "tokens": 827470326,
+   "output": 7949389,
+   "requests": 5041
+  },
+  {
+   "date": "2026-12-19",
+   "model": "claude-fable-5-2",
+   "tokens": 4285300,
+   "output": 8133,
+   "requests": 14
+  },
+  {
+   "date": "2026-12-20",
+   "model": "claude-fable-5-2",
+   "tokens": 1135349,
+   "output": 25589,
+   "requests": 13
+  },
+  {
+   "date": "2026-12-20",
+   "model": "claude-opus-5-5",
+   "tokens": 122150385,
+   "output": 702771,
+   "requests": 687
+  },
+  {
+   "date": "2026-12-20",
+   "model": "deepseek-flash",
+   "tokens": 115160381,
+   "output": 561995,
+   "requests": 413
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-fable-5-2",
+   "tokens": 659309,
+   "output": 26116,
+   "requests": 10
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-haiku-5-5",
+   "tokens": 72860,
+   "output": 2529,
+   "requests": 2
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-opus-5-5",
+   "tokens": 1561558147,
+   "output": 8692865,
+   "requests": 8683
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-opus-5-6",
+   "tokens": 161862985,
+   "output": 975126,
+   "requests": 733
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-sonnet-5-5",
+   "tokens": 2480619,
+   "output": 33242,
+   "requests": 65
+  },
+  {
+   "date": "2026-12-21",
+   "model": "claude-sonnet-5-6",
+   "tokens": 452092294,
+   "output": 3258594,
+   "requests": 2925
+  },
+  {
+   "date": "2026-12-21",
+   "model": "deepseek-flash",
+   "tokens": 410011649,
+   "output": 3636384,
+   "requests": 2433
+  },
+  {
+   "date": "2026-12-22",
+   "model": "claude-haiku-5-5",
+   "tokens": 2048755,
+   "output": 82608,
+   "requests": 24
+  },
+  {
+   "date": "2026-12-22",
+   "model": "claude-opus-5-6",
+   "tokens": 1029647391,
+   "output": 6995344,
+   "requests": 5059
+  },
+  {
+   "date": "2026-12-23",
+   "model": "claude-opus-5-6",
+   "tokens": 11790801,
+   "output": 109166,
+   "requests": 44
+  },
+  {
+   "date": "2026-12-27",
+   "model": "claude-haiku-5-5",
+   "tokens": 133928,
+   "output": 2283,
+   "requests": 4
+  },
+  {
+   "date": "2026-12-27",
+   "model": "claude-opus-5-6",
+   "tokens": 23483438,
+   "output": 144668,
+   "requests": 112
+  },
+  {
+   "date": "2026-12-28",
+   "model": "claude-haiku-5-5",
+   "tokens": 653021,
+   "output": 16310,
+   "requests": 12
+  },
+  {
+   "date": "2026-12-28",
+   "model": "claude-opus-5-6",
+   "tokens": 299418465,
+   "output": 2284759,
+   "requests": 1290
+  },
+  {
+   "date": "2026-12-29",
+   "model": "claude-haiku-5-5",
+   "tokens": 116886,
+   "output": 10578,
+   "requests": 5
+  },
+  {
+   "date": "2026-12-29",
+   "model": "claude-opus-5-6",
+   "tokens": 117624311,
+   "output": 792701,
+   "requests": 520
+  }
+ ],
+ "sessions": {
+  "2026-11-29": 3,
+  "2026-12-01": 3,
+  "2026-12-02": 1,
+  "2026-12-03": 1,
+  "2026-12-04": 4,
+  "2026-12-05": 34,
+  "2026-12-06": 13,
+  "2026-12-07": 3,
+  "2026-12-08": 1,
+  "2026-12-09": 4,
+  "2026-12-10": 1,
+  "2026-12-12": 1,
+  "2026-12-13": 4,
+  "2026-12-14": 5,
+  "2026-12-15": 1,
+  "2026-12-16": 6,
+  "2026-12-17": 1,
+  "2026-12-18": 119,
+  "2026-12-20": 6,
+  "2026-12-21": 35,
+  "2026-12-22": 11,
+  "2026-12-27": 3,
+  "2026-12-28": 2,
+  "2026-12-29": 1
+ }
+}

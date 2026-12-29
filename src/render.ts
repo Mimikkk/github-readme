@@ -1,6 +1,6 @@
 import type { Config } from "./config.ts";
 import type { GitHubStats } from "./github.ts";
-import type { AiStats, Day } from "./tokenmaxxing.ts";
+import type { AiStats, Day } from "./ai.ts";
 
 export interface Theme {
   ink: string;
@@ -135,31 +135,17 @@ ${avatar}`,
   };
 }
 
-function githubSection(config: Config, github: GitHubStats, t: Theme, y: number, ms: number): Section {
-  const stats: [string, string][] = [
-    [int(github.contributions), "contributions"],
-    [int(github.commits), "commits"],
-    [int(github.pullRequests), "pull requests"],
-    [int(github.stars), "stars earned"],
-    [int(github.activeDays), "active days"],
-    [`${github.longestStreak}d`, "longest streak"],
-  ];
-  const grid = stats
-    .map(([value, label], i) => stat(X0 + (i % 3) * 112, y + 52 + Math.floor(i / 3) * 64, value, label, 28, ms + 60 + i * 60))
-    .join("\n");
-  const lx = 440;
+function languagesSection(config: Config, github: GitHubStats, t: Theme, y: number, ms: number): Section {
   const slices = withOther(
     github.languages.slice(0, config.languages).map(([name, p], i) => ({ name, share: p / 100, color: LANG_COLORS[i] })),
     t,
   );
   return {
-    height: 172,
+    height: 100,
     body: `
-${eyebrow(X0, y, "GitHub", ms)}
-${grid}
-${eyebrow(lx, y, "Languages", ms)}
-${stackedBar("langs", lx, y + 20, X1 - lx, slices, ms + 130)}
-${legend(slices, lx, y + 52, X1 - lx, 2, ms + 180)}`,
+${eyebrow(X0, y, "Languages", ms)}
+${stackedBar("langs", X0, y + 20, X1 - X0, slices, ms + 60)}
+${legend(slices, X0, y + 52, X1 - X0, 4, ms + 110)}`,
   };
 }
 
@@ -178,17 +164,20 @@ function aiSection(config: Config, ai: AiStats, t: Theme, y: number, ms: number)
   const since = dateLabel(toDate(ai.firstDate), { month: "long", year: "numeric" });
   const slices = modelShares(ai.days, config.models, t);
   const sx = X1 - 392;
+  // Everything the models read, cache included.
+  const inputTokens = ai.totalTokens - ai.outputTokens;
   return {
     height: 200,
     body: `
 ${eyebrow(X0, y, "AI usage", ms)}
-<text x="${X1}" y="${y}" text-anchor="end" font-size="10" class="up" style="${delay(ms)}">via tokenmaxxing</text>
+<text x="${X1}" y="${y}" text-anchor="end" font-size="10" class="up" style="${delay(ms)}">via claude code logs</text>
 <text x="${X0 - 3}" y="${y + 70}" class="serif up" font-size="64" style="${delay(ms + 40)}">${compact(ai.totalTokens)}</text>
 <text x="${X0}" y="${y + 100}" class="up" font-size="14" style="${delay(ms + 100)}">tokens across ${int(ai.sessionCount)} sessions since ${esc(since)}</text>
-${stat(sx, y + 52, `$${int(ai.spendUsd)}`, "spent", 26, ms + 120)}
+${stat(sx - 104, y + 52, compact(inputTokens), "input tokens", 26, ms + 80)}
+${stat(sx, y + 52, compact(ai.outputTokens), "output tokens", 26, ms + 120)}
 ${stat(sx + 104, y + 52, int(ai.activeDays), "active days", 26, ms + 160)}
 ${stat(sx + 208, y + 52, `${ai.longestStreakDays}d`, "longest streak", 26, ms + 200)}
-${stat(sx + 312, y + 52, ai.leaderboardRank ? `#${ai.leaderboardRank}` : "–", "leaderboard", 26, ms + 240)}
+${stat(sx + 312, y + 52, int(ai.requests), "requests", 26, ms + 240)}
 ${stackedBar("models", X0, y + 120, X1 - X0, slices, ms + 180)}
 ${legend(slices, X0, y + 152, X1 - X0, 3, ms + 180)}`,
   };
@@ -205,7 +194,8 @@ function activitySection(ai: AiStats, t: Theme, y: number, ms: number): Section 
   for (const d of ai.days) perDay.set(d.date, (perDay.get(d.date) ?? 0) + d.totalTokens);
   const weekOf = (time: number) => time - ((new Date(time).getUTCDay() + 6) % 7) * MS_DAY;
   const thisWeek = weekOf(toDate(keyOf(Date.now())));
-  const start = Math.max(weekOf(toDate(ai.firstDate)), thisWeek - 51 * 7 * MS_DAY);
+  // At least 20 weeks keep the grid wide while the history is short.
+  const start = Math.max(Math.min(weekOf(toDate(ai.firstDate)), thisWeek - 19 * 7 * MS_DAY), thisWeek - 51 * 7 * MS_DAY);
   const weeks = Math.round((thisWeek - start) / (7 * MS_DAY)) + 1;
   const sorted = [...perDay.values()].sort((a, b) => a - b);
   const q = (p: number) => sorted[Math.floor(p * (sorted.length - 1))] ?? 0;
@@ -259,7 +249,7 @@ ${stat(sx + 96, y + 104, compact(q(0.5)), "median day", 24, ms + 500)}`,
 
 export function renderProfile(config: Config, github: GitHubStats, ai: AiStats | null, t: Theme): string {
   const head = intro(config, github, t);
-  const sections: ((y: number, ms: number) => Section)[] = [(y, ms) => githubSection(config, github, t, y, ms)];
+  const sections: ((y: number, ms: number) => Section)[] = [(y, ms) => languagesSection(config, github, t, y, ms)];
   if (ai) {
     sections.push((y, ms) => aiSection(config, ai, t, y, ms));
     sections.push((y, ms) => activitySection(ai, t, y, ms));
@@ -276,7 +266,7 @@ export function renderProfile(config: Config, github: GitHubStats, ai: AiStats |
     ms += 380;
   }
   const height = y - 24;
-  const title = `${config.name || github.name}: GitHub${ai ? " and AI usage" : ""} stats`;
+  const title = `${config.name || github.name}: languages${ai ? " and AI usage" : ""}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>

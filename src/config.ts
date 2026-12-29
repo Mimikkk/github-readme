@@ -9,7 +9,6 @@ export interface Config {
   excludeRepos: string[];
   excludeLanguages: string[];
   languages: number;
-  tokenmaxxing: string | null;
   models: number;
 }
 
@@ -22,7 +21,6 @@ const DEFAULTS: Config = {
   excludeRepos: [],
   excludeLanguages: [],
   languages: 7,
-  tokenmaxxing: null,
   models: 5,
 };
 

@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+import { type AiStats, loadAi } from "./ai.ts";
 import { loadConfig } from "./config.ts";
 import { type ContributionCache, fetchGitHub, type GitHubStats } from "./github.ts";
 import { THEMES, renderProfile } from "./render.ts";
-import { type AiStats, fetchTokenmaxxing } from "./tokenmaxxing.ts";
 
 interface Output {
   generatedAt: string;
@@ -21,24 +21,10 @@ const outDir = resolve(process.env.OUT_DIR ?? join(root, "out"));
 mkdirSync(outDir, { recursive: true });
 const readJson = <T>(file: string): T | null =>
   existsSync(join(outDir, file)) ? JSON.parse(readFileSync(join(outDir, file), "utf8")) : null;
-const previous = readJson<Output>("stats.json");
-
-// tokenmaxxing is optional, so an outage there reuses yesterday's numbers instead of failing the run.
-async function loadAi(): Promise<AiStats | null> {
-  if (!config.tokenmaxxing) return null;
-  try {
-    return await fetchTokenmaxxing(config.tokenmaxxing);
-  } catch (error) {
-    console.warn(`tokenmaxxing failed, keeping previous data: ${error}`);
-    return previous?.ai ?? null;
-  }
-}
 
 const started = performance.now();
-const [{ stats: github, cache }, ai] = await Promise.all([
-  fetchGitHub(config, token, readJson<ContributionCache>("cache.json")),
-  loadAi(),
-]);
+const { stats: github, cache } = await fetchGitHub(config, token, readJson<ContributionCache>("cache.json"));
+const ai = loadAi(join(root, "data", "ai.json"));
 
 const { avatar: _, ...githubData } = github;
 const output: Output = { generatedAt: new Date().toISOString(), github: githubData, ai };
